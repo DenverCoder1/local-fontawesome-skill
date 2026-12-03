@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
+const { resolveKitPath } = require('../lib/config');
 const { formatSvgContents, readSvgContents, searchKit } = require('../lib/search');
 
 const usage = `Usage:
@@ -28,7 +27,8 @@ Examples:
   fa-search "clock" --style solid --contents
   fa-search show alarm-clock --style solid
 
-The kit path defaults to FONTAWESOME_KIT_PATH or .local-fontawesome.json:
+The kit path defaults to FONTAWESOME_KIT_PATH, a project
+.local-fontawesome.json, or ~/.local-fontawesome.json:
   { "kitPath": "/path/to/kit" }`;
 
 function parseArguments(arguments_) {
@@ -95,32 +95,6 @@ function setValuedOption(options, option, value) {
   }
 
   options.styles.push(...value.split(',').map((style) => style.trim()).filter(Boolean));
-}
-
-function readConfiguredKitPath() {
-  const configPath = path.join(process.cwd(), '.local-fontawesome.json');
-
-  if (!fs.existsSync(configPath)) {
-    return undefined;
-  }
-
-  try {
-    const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-    return config.kitPath;
-  } catch (error) {
-    throw new Error(`Unable to read ${configPath}: ${error.message}`);
-  }
-}
-
-function resolveKitPath(options) {
-  const kitPath = options.kit ?? process.env.FONTAWESOME_KIT_PATH ?? readConfiguredKitPath();
-  if (!kitPath) {
-    throw new Error(
-      'Font Awesome kit path is not configured. Use --kit, FONTAWESOME_KIT_PATH, ' +
-      'or .local-fontawesome.json.'
-    );
-  }
-  return kitPath;
 }
 
 function findResults(options) {

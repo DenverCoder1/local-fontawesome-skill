@@ -9,11 +9,20 @@ const { spawnSync } = require('node:child_process');
 const projectRoot = path.resolve(__dirname, '..');
 const skillSource = path.join(projectRoot, '.github', 'skills', 'local-fontawesome');
 const skillDestination = path.join(os.homedir(), '.copilot', 'skills', 'local-fontawesome');
+const projectConfig = path.join(projectRoot, '.local-fontawesome.json');
+const userConfig = path.join(os.homedir(), '.local-fontawesome.json');
 
 fs.mkdirSync(path.dirname(skillDestination), { recursive: true });
 fs.cpSync(skillSource, skillDestination, { recursive: true, force: true });
 
 console.log(`Installed skill: ${skillDestination}`);
+
+if (fs.existsSync(projectConfig) && !fs.existsSync(userConfig)) {
+  fs.copyFileSync(projectConfig, userConfig);
+  console.log(`Installed user configuration: ${userConfig}`);
+} else if (fs.existsSync(userConfig)) {
+  console.log(`Kept existing user configuration: ${userConfig}`);
+}
 
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const result = spawnSync(npmCommand, ['link'], {

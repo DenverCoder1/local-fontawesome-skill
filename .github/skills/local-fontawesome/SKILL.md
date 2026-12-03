@@ -15,9 +15,12 @@ Run:
 fa-search --help
 ```
 
-The kit path may come from `FONTAWESOME_KIT_PATH`, `--kit`, or a
-`.local-fontawesome.json` file. Do not copy icon metadata into the project to
-make a search possible; fix the kit configuration instead.
+The kit path may come from `--kit`, `FONTAWESOME_KIT_PATH`, a
+`.local-fontawesome.json` in the current project or a parent directory, or
+`~/.local-fontawesome.json`. Copilot may not inherit an environment variable
+exported in an interactive terminal, so use the user config when a kit must be
+available globally. Do not copy icon metadata into the project to make a search
+possible; fix the kit configuration instead.
 
 ## Keep icons consistent
 

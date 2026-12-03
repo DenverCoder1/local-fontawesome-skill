@@ -23,6 +23,18 @@ Set the kit path:
 export FONTAWESOME_KIT_PATH=/path/to/kit-xxxxxxxxxx-web
 ```
 
+Interactive shell environment variables may not be inherited by Copilot or an
+editor launched separately. To make the path available in every project, put
+the same configuration in `~/.local-fontawesome.json`:
+
+```json
+{ "kitPath": "/path/to/kit-xxxxxxxxxx-web" }
+```
+
+You can also add `.local-fontawesome.json` to the current project or one of its
+parent directories. Relative `kitPath` values are resolved from the configuration
+file's directory.
+
 Install the command globally:
 
 ```bash
@@ -54,6 +66,9 @@ Install the CLI and copy the project skill to
 ```bash
 npm run install:global
 ```
+
+The installer preserves an existing `~/.local-fontawesome.json`. If no user
+configuration exists, it installs the kit configuration from this repository.
 
 Verify:
 
